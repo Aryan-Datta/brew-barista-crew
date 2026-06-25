@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew Barista Crew — Kampala, Uganda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: { DEFAULT: '#C8A84B', light: '#E8CF7C', dark: '#8A6D20', pale: '#F2E4BE' },
+            espresso: { DEFAULT: '#0E0B07', card: '#1C1711', deep: '#0A0806' },
+            cream: { DEFAULT: '#F5EEE0', muted: '#BDB09A' },
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            body: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: #0E0B07;
+      color: #F5EEE0;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Gold rule ── */
+    .gold-rule {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #C8A84B 30%, #E8CF7C 50%, #C8A84B 70%, transparent);
+      flex-shrink: 0;
+    }
+    .gold-rule-left {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, #C8A84B, #E8CF7C 40%, transparent);
+      flex-shrink: 0;
+    }
+
+    /* ── Eyebrow ── */
+    .eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #C8A84B;
+      font-weight: 500;
+      display: block;
+    }
+
+    /* ── Display heading ── */
+    .display {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(14, 11, 7, 0.88);
+      border-bottom: 1px solid rgba(200, 168, 75, 0.14);
+      transition: background 0.3s ease;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #E8CF7C;
+      letter-spacing: 0.06em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+    .nav-link {
+      color: #BDB09A;
+      letter-spacing: 0.14em;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      font-weight: 500;
+      text-decoration: none;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1px;
+      background: #C8A84B;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .nav-link:hover { color: #E8CF7C; }
+    .nav-link:hover::after { transform: scaleX(1); }
+    .nav-link:focus-visible { outline: 1px solid #C8A84B; outline-offset: 4px; border-radius: 2px; }
+    .nav-link:active { color: #C8A84B; }
+
+    /* ── Buttons ── */
+    .btn-gold {
+      background: linear-gradient(135deg, #B8942D 0%, #E8CF7C 40%, #C8A84B 70%, #A87D1A 100%);
+      color: #0E0B07;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      padding: 13px 28px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, opacity 0.2s ease;
+      box-shadow: 0 4px 20px rgba(200, 168, 75, 0.35), 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(200, 168, 75, 0.5), 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+    .btn-gold:focus-visible { outline: 2px solid #E8CF7C; outline-offset: 3px; }
+    .btn-gold:active { transform: translateY(0); box-shadow: 0 2px 10px rgba(200, 168, 75, 0.25); }
+
+    .btn-outline {
+      background: transparent;
+      color: #C8A84B;
+      border: 1px solid rgba(200, 168, 75, 0.45);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      padding: 12px 28px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn-outline:hover {
+      background: rgba(200, 168, 75, 0.09);
+      border-color: #C8A84B;
+      color: #E8CF7C;
+      transform: translateY(-2px);
+    }
+    .btn-outline:focus-visible { outline: 2px solid #C8A84B; outline-offset: 3px; }
+    .btn-outline:active { transform: translateY(0); background: rgba(200, 168, 75, 0.04); }
+
+    /* ── Circle decorations ── */
+    .circle-deco {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid #C8A84B;
+      opacity: 0.13;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    /* ── Hero ── */
+    @keyframes ambientPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    @keyframes logoGlow {
+      0%, 100% { filter: drop-shadow(0 0 24px rgba(200, 168, 75, 0.35)) drop-shadow(0 0 8px rgba(200, 168, 75, 0.15)); }
+      50% { filter: drop-shadow(0 0 44px rgba(200, 168, 75, 0.55)) drop-shadow(0 0 16px rgba(200, 168, 75, 0.25)); }
+    }
+    @keyframes ringPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.08; }
+      50% { transform: translate(-50%, -50%) scale(1.04); opacity: 0.04; }
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.5; }
+      50% { transform: translateX(-50%) translateY(7px); opacity: 0.9; }
+    }
+
+    .hero-glow-1 {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 70% 60% at 50% 44%, rgba(200, 168, 75, 0.26) 0%, transparent 65%);
+      animation: ambientPulse 7s ease-in-out infinite;
+    }
+    .hero-glow-2 {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 40% 32% at 50% 40%, rgba(232, 207, 124, 0.13) 0%, transparent 55%);
+    }
+    .hero-ring-1 {
+      width: 580px; height: 580px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: ringPulse 5s ease-in-out infinite;
+    }
+    .hero-ring-2 {
+      width: 780px; height: 780px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: ringPulse 5s ease-in-out infinite 1.6s;
+    }
+    .hero-ring-3 {
+      width: 980px; height: 980px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: ringPulse 5s ease-in-out infinite 3.2s;
+    }
+    .logo-glow { animation: logoGlow 5s ease-in-out infinite; }
+    .scroll-hint { animation: scrollBounce 2.2s ease-in-out infinite; }
+
+    /* ── Grain texture overlay ── */
+    .grain {
+      position: absolute; inset: 0; pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 300px;
+    }
+
+    /* ── Marquee ── */
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-track { animation: marquee 22s linear infinite; white-space: nowrap; display: inline-flex; }
+
+    /* ── Cards ── */
+    .pillar-card {
+      background: linear-gradient(160deg, #1C1711 0%, #151009 100%);
+      border: 1px solid rgba(200, 168, 75, 0.1);
+      padding: 44px 32px;
+      text-align: center;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .pillar-card:hover {
+      border-color: rgba(200, 168, 75, 0.32);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 32px rgba(200, 168, 75, 0.06);
+      transform: translateY(-4px);
+    }
+
+    .menu-card {
+      background: #1C1711;
+      border: 1px solid rgba(200, 168, 75, 0.1);
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .menu-card:hover {
+      border-color: rgba(200, 168, 75, 0.32);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 24px rgba(200, 168, 75, 0.08);
+      transform: translateY(-5px);
+    }
+    .menu-card:focus-within {
+      border-color: rgba(200, 168, 75, 0.38);
+      box-shadow: 0 0 0 2px rgba(200, 168, 75, 0.2);
+    }
+    .menu-img {
+      overflow: hidden;
+      position: relative;
+    }
+    .menu-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(14, 11, 7, 0.7) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .menu-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      display: block;
+    }
+    .menu-card:hover .menu-img img { transform: scale(1.06); }
+
+    /* ── Gallery ── */
+    .gallery-cell {
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-cell::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(14, 11, 7, 0.65) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .gallery-cell img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gallery-cell:hover img { transform: scale(1.06); }
+
+    /* ── Quote card ── */
+    .quote-card {
+      background: #1C1711;
+      border: 1px solid rgba(200, 168, 75, 0.14);
+      padding: 48px 40px;
+      position: relative;
+    }
+    .quote-card::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: -1px;
+      width: 44px; height: 44px;
+      border-top: 2px solid #C8A84B;
+      border-left: 2px solid #C8A84B;
+    }
+    .quote-card::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; right: -1px;
+      width: 44px; height: 44px;
+      border-bottom: 2px solid #C8A84B;
+      border-right: 2px solid #C8A84B;
+    }
+
+    /* ── Hours ── */
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(200, 168, 75, 0.08);
+    }
+    .hours-row:last-child { border-bottom: none; }
+
+    /* ── Social ── */
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px; height: 42px;
+      border: 1px solid rgba(200, 168, 75, 0.22);
+      color: #BDB09A;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .social-btn:hover {
+      border-color: #C8A84B;
+      color: #C8A84B;
+      background: rgba(200, 168, 75, 0.08);
+      transform: translateY(-2px);
+    }
+    .social-btn:focus-visible { outline: 2px solid #C8A84B; outline-offset: 3px; }
+    .social-btn:active { transform: translateY(0); }
+
+    /* ── Fade-up reveal ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up.delay-1 { transition-delay: 0.1s; }
+    .fade-up.delay-2 { transition-delay: 0.2s; }
+    .fade-up.delay-3 { transition-delay: 0.3s; }
+
+    /* ── Responsive ── */
+    /* ── Craft card hover reveal ── */
+    .craft-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+    }
+    .craft-card .craft-icon,
+    .craft-card .craft-divider,
+    .craft-card .craft-desc {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.45s ease, opacity 0.35s ease;
+    }
+    .craft-card:hover .craft-icon { max-height: 120px; opacity: 1; }
+    .craft-card:hover .craft-divider { max-height: 30px; opacity: 1; }
+    .craft-card:hover .craft-desc { max-height: 220px; opacity: 1; }
+    .craft-card h3 { margin-bottom: 0; transition: margin-bottom 0.3s ease; }
+    .craft-card:hover h3 { margin-bottom: 12px; }
+
+    /* ── Services menu card hover reveal ── */
+    #services .menu-card .menu-content {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.45s ease, opacity 0.35s ease;
+    }
+    #services .menu-card:hover .menu-content {
+      max-height: 200px;
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: 1fr !important; }
+      .three-col { grid-template-columns: 1fr 1fr !important; }
+      .gallery-grid { grid-template-columns: 1fr 1fr !important; grid-template-rows: auto !important; }
+      .gallery-main { grid-row: auto !important; }
+      .nav-links { gap: 20px; }
+      .nav-logo-text { display: none; }
+    }
+    @media (max-width: 640px) {
+      .three-col { grid-template-columns: 1fr !important; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAV ═══════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="logo.png" alt="Brew Barista Crew" style="height:42px;width:42px;object-fit:contain;">
+      <span class="nav-logo-text">BREW BARISTA CREW</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#drinks" class="nav-link">Drinks</a>
+      <a href="#visit" class="nav-link">Contact</a>
+      <a href="#visit" class="btn-gold" style="margin-left: 8px;">Book Us Today</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section id="hero" style="min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:#0E0B07;padding:100px 32px 80px;">
+
+  <!-- Ambient glows -->
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+
+  <!-- Ring decorations -->
+  <div class="circle-deco hero-ring-1"></div>
+  <div class="circle-deco hero-ring-2"></div>
+  <div class="circle-deco hero-ring-3"></div>
+
+  <!-- Grain overlay -->
+  <div class="grain"></div>
+
+  <!-- Hero content -->
+  <div style="position:relative;z-index:10;max-width:760px;">
+
+    <!-- Location pill -->
+    <div style="display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(200,168,75,0.25);padding:6px 18px;margin-bottom:40px;">
+      <svg width="8" height="8" viewBox="0 0 8 8" fill="#C8A84B"><circle cx="4" cy="4" r="4"/></svg>
+      <span class="eyebrow" style="font-size:0.6rem;color:#BDB09A;">Kampala, Uganda</span>
+    </div>
+
+    <!-- Logo -->
+    <div style="margin-bottom:44px;">
+      <img src="logo.png" alt="Brew Barista Crew logo" class="logo-glow"
+           style="width:210px;height:210px;object-fit:contain;display:block;margin:0 auto;">
+    </div>
+
+    <!-- Headline -->
+    <h1 class="display" style="font-size:clamp(2.8rem, 6.5vw, 5.2rem);color:#F5EEE0;margin-bottom:24px;">
+      More Than Coffee.<br>
+      <em style="color:#C8A84B;font-style:italic;">We Create Experiences.</em>
+    </h1>
+
+    <!-- Sub -->
+    <p style="font-size:1.05rem;color:#BDB09A;line-height:1.75;margin-bottom:52px;max-width:520px;margin-left:auto;margin-right:auto;">
+      A professional barista crew providing premium coffee experiences for any kind of event. From set up to the last cup, we bring the café to you.
+    </p>
+
+    <!-- CTAs -->
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="#services" class="btn-gold">Our Services</a>
+      <a href="#visit" class="btn-outline">Book Us Today</a>
+    </div>
+
+    <!-- Divider tagline -->
+    <div style="margin-top:60px;display:flex;align-items:center;gap:18px;justify-content:center;">
+      <hr class="gold-rule" style="width:56px;">
+      <span class="eyebrow" style="font-size:0.58rem;color:#8A6D20;letter-spacing:0.25em;">Coffee. People. Experience.</span>
+      <hr class="gold-rule" style="width:56px;">
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint" style="position:absolute;bottom:36px;left:50%;display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <span class="eyebrow" style="font-size:0.52rem;color:#8A6D20;">Scroll</span>
+    <svg width="14" height="22" viewBox="0 0 14 22" fill="none">
+      <path d="M7 1v16" stroke="#C8A84B" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+      <path d="M1 13l6 7 6-7" stroke="#C8A84B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════ MARQUEE ═══════════════════════ -->
+<div style="background:#1C1711;border-top:1px solid rgba(200,168,75,0.14);border-bottom:1px solid rgba(200,168,75,0.14);padding:16px 0;overflow:hidden;">
+  <div class="marquee-track">
+    <span style="padding:0 40px;font-family:'Playfair Display',serif;font-size:0.88rem;font-style:italic;color:#C8A84B;opacity:0.75;">Coffee. People. Experience.</span>
+    <span style="padding:0 16px;color:#8A6D20;font-size:0.5rem;letter-spacing:0.3em;">◆</span>
+    <span style="padding:0 40px;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:#BDB09A;font-weight:500;">Mobile Coffee Catering</span>
+    <span style="padding:0 16px;color:#8A6D20;font-size:0.5rem;letter-spacing:0.3em;">◆</span>
+    <span style="padding:0 40px;font-family:'Playfair Display',serif;font-size:0.88rem;font-style:italic;color:#C8A84B;opacity:0.75;">Weddings · Corporates · Events</span>
+    <span style="padding:0 16px;color:#8A6D20;font-size:0.5rem;letter-spacing:0.3em;">◆</span>
+    <span style="padding:0 40px;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:#BDB09A;font-weight:500;">We Bring the Café to You</span>
+    <span style="padding:0 16px;color:#8A6D20;font-size:0.5rem;letter-spacing:0.3em;">◆</span>
+    <!-- Duplicate for seamless loop -->
+    <span style="padding:0 40px;font-family:'Playfair Display',serif;font-size:0.88rem;font-style:italic;color:#C8A84B;opacity:0.75;">Coffee. People. Experience.</span>
+    <span style="padding:0 16px;color:#8A6D20;font-size:0.5rem;letter-spacing:0.3em;">◆</span>
+    <span style="padding:0 40px;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:#BDB09A;font-weight:500;">Mobile Coffee Catering</span>
+    <span style="padding:0 16px;color:#8A6D20;font-size:0.5rem;letter-spacing:0.3em;">◆</span>
+    <span style="padding:0 40px;font-family:'Playfair Display',serif;font-size:0.88rem;font-style:italic;color:#C8A84B;opacity:0.75;">Weddings · Corporates · Events</span>
+    <span style="padding:0 16px;color:#8A6D20;font-size:0.5rem;letter-spacing:0.3em;">◆</span>
+    <span style="padding:0 40px;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:#BDB09A;font-weight:500;">We Bring the Café to You</span>
+    <span style="padding:0 16px;color:#8A6D20;font-size:0.5rem;letter-spacing:0.3em;">◆</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════ ABOUT ═══════════════════════ -->
+<section id="about" style="padding:120px 40px;max-width:1240px;margin:0 auto;position:relative;">
+
+  <!-- Ring accent -->
+  <div class="circle-deco" style="width:560px;height:560px;top:-80px;right:-240px;"></div>
+
+  <div class="two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;">
+
+    <!-- Left -->
+    <div>
+      <span class="eyebrow fade-up" style="margin-bottom:20px;">Who We Are</span>
+      <h2 class="display fade-up delay-1" style="font-size:clamp(2.2rem, 3.8vw, 3.4rem);color:#F5EEE0;margin-bottom:28px;">
+        Professional Baristas.<br>Exceptional <em style="color:#C8A84B;">Events.</em>
+      </h2>
+      <hr class="gold-rule-left fade-up delay-1" style="width:72px;margin-bottom:28px;">
+      <p class="fade-up delay-2" style="color:#BDB09A;font-size:1rem;line-height:1.8;margin-bottom:22px;">
+        Brew Barista Crew is a professional barista team providing premium coffee experiences for any kind of event. We set up our professional coffee station anywhere and serve your guests fresh, premium coffee made with care.
+      </p>
+      <p class="fade-up delay-2" style="color:#BDB09A;font-size:1rem;line-height:1.8;margin-bottom:40px;">
+        Based in Kampala and available across Uganda, we bring skilled baristas, quality ingredients, and professional equipment to weddings, corporate events, parties, exhibitions, and private bookings.
+      </p>
+      <div class="fade-up delay-3" style="display:flex;gap:12px;">
+        <a href="#services" class="btn-gold">Our Services</a>
+        <a href="#visit" class="btn-outline">Book Us Today</a>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="fade-up delay-1">
+      <div class="quote-card" style="margin-bottom:20px;">
+        <svg width="30" height="22" viewBox="0 0 30 22" fill="none" style="margin-bottom:22px;opacity:0.45;">
+          <path d="M0 22V13.4C0 5.8 4.4 1.4 13.2 0L14.6 2.2C9.2 3.3 6.6 6 6 9.6H11V22H0zm17 0V13.4C17 5.8 21.4 1.4 30.2 0L31.6 2.2C26.2 3.3 23.6 6 23 9.6H28V22H17z" fill="#C8A84B"/>
+        </svg>
+        <blockquote style="font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic;color:#F5EEE0;line-height:1.55;margin-bottom:22px;">
+          "We don't just serve coffee — we create experiences. From the first cup to the last, your guests deserve the best."
+        </blockquote>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <hr class="gold-rule" style="width:28px;">
+          <span class="eyebrow" style="font-size:0.58rem;color:#8A6D20;">The Brew Barista Crew Team</span>
+        </div>
+      </div>
+      <!-- Atmosphere image -->
+      <div style="height:180px;overflow:hidden;position:relative;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(14,11,7,0.65) 0%,transparent 55%);z-index:1;pointer-events:none;"></div>
+        <img src="https://placehold.co/700x180/1C1711/C8A84B?text=Kampala+Café+Atmosphere" alt="Café atmosphere" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════ THE CRAFT ═══════════════════════ -->
+<section style="background:#0A0806;padding:100px 40px;position:relative;overflow:hidden;">
+  <div class="circle-deco" style="width:680px;height:680px;top:50%;left:-280px;transform:translateY(-50%);"></div>
+  <div class="circle-deco" style="width:480px;height:480px;top:50%;right:-180px;transform:translateY(-50%);"></div>
+
+  <div style="max-width:1240px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:72px;">
+      <span class="eyebrow fade-up" style="margin-bottom:16px;">What We Do</span>
+      <h2 class="display fade-up delay-1" style="font-size:clamp(2rem, 3.5vw, 3rem);color:#F5EEE0;">The Crew Behind Every Event</h2>
+    </div>
+
+    <div class="three-col" style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;">
+
+      <!-- Mobile Catering -->
+      <div class="pillar-card craft-card fade-up">
+        <div class="craft-icon">
+          <div style="width:70px;height:70px;border-radius:50%;border:1px solid rgba(200,168,75,0.38);display:flex;align-items:center;justify-content:center;margin:0 auto 28px;background:rgba(200,168,75,0.05);">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+              <rect x="3" y="10" width="24" height="14" rx="2" stroke="#C8A84B" stroke-width="1.4"/>
+              <path d="M8 10V8a4 4 0 018 0v2" stroke="#C8A84B" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="9" cy="26" r="2" stroke="#C8A84B" stroke-width="1.4"/>
+              <circle cx="21" cy="26" r="2" stroke="#C8A84B" stroke-width="1.4"/>
+              <path d="M12 17h6" stroke="#C8A84B" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:#E8CF7C;letter-spacing:-0.02em;">Mobile Coffee Catering</h3>
+        <div class="craft-divider"><hr class="gold-rule" style="width:44px;margin:0 auto 20px;"></div>
+        <div class="craft-desc"><p style="color:#BDB09A;font-size:0.92rem;line-height:1.75;">We bring the café to you. A complete mobile coffee experience at your event — set up anywhere, serving guests fresh premium coffee made with care.</p></div>
+      </div>
+
+      <!-- Event Station -->
+      <div class="pillar-card craft-card fade-up delay-1">
+        <div class="craft-icon">
+          <div style="width:70px;height:70px;border-radius:50%;border:1px solid rgba(200,168,75,0.38);display:flex;align-items:center;justify-content:center;margin:0 auto 28px;background:rgba(200,168,75,0.05);">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+              <rect x="4" y="14" width="22" height="12" rx="1.5" stroke="#C8A84B" stroke-width="1.4"/>
+              <path d="M9 14V11a6 6 0 0112 0v3" stroke="#C8A84B" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M4 20h22" stroke="#C8A84B" stroke-width="1.4"/>
+              <circle cx="10" cy="17" r="1.2" fill="#C8A84B"/>
+              <circle cx="20" cy="17" r="1.2" fill="#C8A84B"/>
+            </svg>
+          </div>
+        </div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:#E8CF7C;letter-spacing:-0.02em;">Event Station Setup</h3>
+        <div class="craft-divider"><hr class="gold-rule" style="width:44px;margin:0 auto 20px;"></div>
+        <div class="craft-desc"><p style="color:#BDB09A;font-size:0.92rem;line-height:1.75;">Professional setup with premium machines, grinders and tools, elegant table setup, and custom décor and branding options tailored to your event.</p></div>
+      </div>
+
+      <!-- Barista Staffing -->
+      <div class="pillar-card craft-card fade-up delay-2">
+        <div class="craft-icon">
+          <div style="width:70px;height:70px;border-radius:50%;border:1px solid rgba(200,168,75,0.38);display:flex;align-items:center;justify-content:center;margin:0 auto 28px;background:rgba(200,168,75,0.05);">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+              <circle cx="15" cy="10" r="5" stroke="#C8A84B" stroke-width="1.4"/>
+              <path d="M6 26c0-4.418 4.03-8 9-8s9 3.582 9 8" stroke="#C8A84B" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:#E8CF7C;letter-spacing:-0.02em;">Professional Barista Staffing</h3>
+        <div class="craft-divider"><hr class="gold-rule" style="width:44px;margin:0 auto 20px;"></div>
+        <div class="craft-desc"><p style="color:#BDB09A;font-size:0.92rem;line-height:1.75;">Trained, skilled and friendly baristas who deliver fast, professional and friendly on-site guest service — ensuring smooth, seamless service every time.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════ SERVICES ═══════════════════════ -->
+<section id="services" style="padding:120px 40px;max-width:1240px;margin:0 auto;">
+
+  <div style="text-align:center;margin-bottom:72px;">
+    <span class="eyebrow fade-up" style="margin-bottom:16px;">What We Offer</span>
+    <h2 class="display fade-up delay-1" style="font-size:clamp(2rem, 3.5vw, 3rem);color:#F5EEE0;margin-bottom:14px;">Our Services</h2>
+    <p class="fade-up delay-2" style="color:#BDB09A;max-width:500px;margin:0 auto;font-size:0.97rem;">Available for weddings, corporate events, parties, exhibitions, and private bookings across Kampala and beyond.</p>
+  </div>
+
+  <!-- Event Services -->
+  <div style="margin-bottom:60px;">
+    <div style="display:flex;align-items:center;gap:20px;margin-bottom:36px;" class="fade-up">
+      <span class="eyebrow">Event Services</span>
+      <hr class="gold-rule" style="flex:1;">
+    </div>
+    <div class="three-col" style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;">
+
+      <div class="menu-card fade-up">
+        <div class="menu-img" style="height:185px;">
+          <img src="https://placehold.co/420x185/141008/C8A84B?text=Corporate+Events" alt="Corporate Event Coffee Service">
+        </div>
+        <div class="menu-content" style="padding:24px 22px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#F5EEE0;margin-bottom:8px;">Corporate Event Coffee</h4>
+          <p style="color:#BDB09A;font-size:0.85rem;line-height:1.65;">Perfect for meetings, conferences, launches, and office events. Keep your team and guests energised.</p>
+        </div>
+      </div>
+
+      <div class="menu-card fade-up delay-1">
+        <div class="menu-img" style="height:185px;">
+          <img src="https://placehold.co/420x185/141008/C8A84B?text=Wedding+Catering" alt="Wedding Coffee Catering">
+        </div>
+        <div class="menu-content" style="padding:24px 22px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#F5EEE0;margin-bottom:8px;">Wedding Coffee Catering</h4>
+          <p style="color:#BDB09A;font-size:0.85rem;line-height:1.65;">An elegant coffee experience for your special day, tailored to match your wedding theme and delight every guest.</p>
+        </div>
+      </div>
+
+      <div class="menu-card fade-up delay-2">
+        <div class="menu-img" style="height:185px;">
+          <img src="https://placehold.co/420x185/141008/C8A84B?text=Private+Parties" alt="Private Party Coffee Service">
+        </div>
+        <div class="menu-content" style="padding:24px 22px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#F5EEE0;margin-bottom:8px;">Private Party Service</h4>
+          <p style="color:#BDB09A;font-size:0.85rem;line-height:1.65;">Birthdays, celebrations, and family gatherings — premium coffee service for any private occasion.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brand & Specialty -->
+  <div>
+    <div style="display:flex;align-items:center;gap:20px;margin-bottom:36px;" class="fade-up">
+      <span class="eyebrow">Brand & Specialty</span>
+      <hr class="gold-rule" style="flex:1;">
+    </div>
+    <div class="three-col" style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;">
+
+      <div class="menu-card fade-up">
+        <div class="menu-img" style="height:185px;">
+          <img src="https://placehold.co/420x185/141008/C8A84B?text=Brand+Activation" alt="Brand Activation Coffee Service">
+        </div>
+        <div class="menu-content" style="padding:24px 22px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#F5EEE0;margin-bottom:8px;">Brand Activation</h4>
+          <p style="color:#BDB09A;font-size:0.85rem;line-height:1.65;">Engaging coffee experiences for promotions and campaigns. Make your brand memorable with every cup.</p>
+        </div>
+      </div>
+
+      <div class="menu-card fade-up delay-1">
+        <div class="menu-img" style="height:185px;">
+          <img src="https://placehold.co/420x185/141008/C8A84B?text=Custom+Branding" alt="Custom Branded Coffee Experience">
+        </div>
+        <div class="menu-content" style="padding:24px 22px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#F5EEE0;margin-bottom:8px;">Custom Branded Experience</h4>
+          <p style="color:#BDB09A;font-size:0.85rem;line-height:1.65;">Custom cups, a branded station, and personalised menu boards — everything aligned to your brand identity.</p>
+        </div>
+      </div>
+
+      <div class="menu-card fade-up delay-2">
+        <div class="menu-img" style="height:185px;">
+          <img src="https://placehold.co/420x185/141008/C8A84B?text=Latte+Art" alt="Latte Art Service">
+        </div>
+        <div class="menu-content" style="padding:24px 22px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#F5EEE0;margin-bottom:8px;">Latte Art Service</h4>
+          <p style="color:#BDB09A;font-size:0.85rem;line-height:1.65;">Beautiful coffee presentation that leaves a lasting impression. A visual and flavour experience your guests won't forget.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div style="text-align:center;margin-top:56px;" class="fade-up">
+    <a href="#visit" class="btn-gold">Book Us for Your Event</a>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════ DRINKS ═══════════════════════ -->
+<section id="drinks" style="background:#0A0806;padding:120px 40px;">
+  <div style="max-width:1240px;margin:0 auto;">
+
+    <div style="text-align:center;margin-bottom:72px;">
+      <span class="eyebrow fade-up" style="margin-bottom:16px;">What We Serve</span>
+      <h2 class="display fade-up delay-1" style="font-size:clamp(2rem, 3.5vw, 3rem);color:#F5EEE0;margin-bottom:14px;">Our Drinks</h2>
+      <p class="fade-up delay-2" style="color:#BDB09A;max-width:460px;margin:0 auto;font-size:0.97rem;">Crafted by skilled baristas using premium beans and professional equipment — a consistently exceptional cup, every time.</p>
+    </div>
+
+    <!-- Espresso-Based -->
+    <div style="margin-bottom:60px;">
+      <div style="display:flex;align-items:center;gap:20px;margin-bottom:36px;" class="fade-up">
+        <span class="eyebrow">Espresso-Based Drinks</span>
+        <hr class="gold-rule" style="flex:1;">
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;" class="three-col">
+
+        <div class="pillar-card fade-up" style="text-align:left;padding:32px 28px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#E8CF7C;margin-bottom:8px;">Espresso</h4>
+          <p style="color:#BDB09A;font-size:0.88rem;line-height:1.65;">Bold and strong. The perfect shot — rich, concentrated, and full of character.</p>
+        </div>
+
+        <div class="pillar-card fade-up delay-1" style="text-align:left;padding:32px 28px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#E8CF7C;margin-bottom:8px;">Americano</h4>
+          <p style="color:#BDB09A;font-size:0.88rem;line-height:1.65;">Smooth and balanced. Espresso with hot water for a clean, long cup.</p>
+        </div>
+
+        <div class="pillar-card fade-up delay-2" style="text-align:left;padding:32px 28px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#E8CF7C;margin-bottom:8px;">Cappuccino</h4>
+          <p style="color:#BDB09A;font-size:0.88rem;line-height:1.65;">Equal parts espresso, steamed milk, and foam. A classic done right.</p>
+        </div>
+
+        <div class="pillar-card fade-up" style="text-align:left;padding:32px 28px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#E8CF7C;margin-bottom:8px;">Latte</h4>
+          <p style="color:#BDB09A;font-size:0.88rem;line-height:1.65;">Smooth espresso with steamed milk. Silky, satisfying, and beautifully presented.</p>
+        </div>
+
+        <div class="pillar-card fade-up delay-1" style="text-align:left;padding:32px 28px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#E8CF7C;margin-bottom:8px;">Flat White</h4>
+          <p style="color:#BDB09A;font-size:0.88rem;line-height:1.65;">Richer and creamier. Perfectly smooth with a strong espresso backbone.</p>
+        </div>
+
+        <div class="pillar-card fade-up delay-2" style="text-align:left;padding:32px 28px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#E8CF7C;margin-bottom:8px;">Mocha &amp; Macchiato</h4>
+          <p style="color:#BDB09A;font-size:0.88rem;line-height:1.65;">Mocha — espresso with chocolate and steamed milk. Macchiato — espresso marked with a touch of foam.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specialty -->
+    <div style="margin-bottom:60px;">
+      <div style="display:flex;align-items:center;gap:20px;margin-bottom:36px;" class="fade-up">
+        <span class="eyebrow">Specialty Coffee Drinks</span>
+        <hr class="gold-rule" style="flex:1;">
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:22px;" class="two-col">
+
+        <div class="pillar-card fade-up" style="text-align:left;padding:32px 28px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#E8CF7C;margin-bottom:8px;">Iced Coffee</h4>
+          <p style="color:#BDB09A;font-size:0.88rem;line-height:1.65;">Cool, refreshing, and energising. Perfect for any occasion and any weather.</p>
+        </div>
+
+        <div class="pillar-card fade-up delay-1" style="text-align:left;padding:32px 28px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#E8CF7C;margin-bottom:8px;">Flavoured Lattes</h4>
+          <p style="color:#BDB09A;font-size:0.88rem;line-height:1.65;">Delicious blends of coffee, milk, and our premium flavours. Smooth, rich, and satisfying.</p>
+        </div>
+
+        <div class="pillar-card fade-up" style="text-align:left;padding:32px 28px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#E8CF7C;margin-bottom:8px;">Signature Event Drinks</h4>
+          <p style="color:#BDB09A;font-size:0.88rem;line-height:1.65;">Custom drinks tailored to your event theme and taste. Made to impress your guests.</p>
+        </div>
+
+        <div class="pillar-card fade-up delay-1" style="text-align:left;padding:32px 28px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#E8CF7C;margin-bottom:8px;">Seasonal Coffee Creations</h4>
+          <p style="color:#BDB09A;font-size:0.88rem;line-height:1.65;">Inspired by the season, crafted with care. Always something new and memorable.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tea & Hot Beverages -->
+    <div>
+      <div style="display:flex;align-items:center;gap:20px;margin-bottom:36px;" class="fade-up">
+        <span class="eyebrow">Tea &amp; Hot Beverages</span>
+        <hr class="gold-rule" style="flex:1;">
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;" class="three-col">
+
+        <div class="pillar-card fade-up" style="text-align:left;padding:32px 28px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#E8CF7C;margin-bottom:8px;">African Tea</h4>
+          <p style="color:#BDB09A;font-size:0.88rem;line-height:1.65;">Rich, aromatic, and authentic African tea blends — warm drinks that feel like home.</p>
+        </div>
+
+        <div class="pillar-card fade-up delay-1" style="text-align:left;padding:32px 28px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#E8CF7C;margin-bottom:8px;">Hot Chocolate</h4>
+          <p style="color:#BDB09A;font-size:0.88rem;line-height:1.65;">Creamy, smooth, and indulgent chocolate made to perfection. A favourite for every guest.</p>
+        </div>
+
+        <div class="pillar-card fade-up delay-2" style="text-align:left;padding:32px 28px;">
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#E8CF7C;margin-bottom:8px;">Herbal Tea Options</h4>
+          <p style="color:#BDB09A;font-size:0.88rem;line-height:1.65;">A variety of soothing herbal teas for every preference — because every guest deserves more than just coffee.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════ GALLERY ═══════════════════════ -->
+<section id="atmosphere" style="background:#0A0806;padding:100px 40px;">
+  <div style="max-width:1240px;margin:0 auto;">
+    <div style="margin-bottom:52px;">
+      <span class="eyebrow fade-up" style="margin-bottom:14px;">Our Work</span>
+      <h2 class="display fade-up delay-1" style="font-size:clamp(2rem, 3.5vw, 3rem);color:#F5EEE0;">Coffee. Crafted for Your Event.</h2>
+    </div>
+
+    <!-- Gallery grid -->
+    <div class="gallery-grid" style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:270px 270px;gap:14px;">
+      <div class="gallery-cell gallery-main fade-up" style="grid-row:span 2;">
+        <img src="https://placehold.co/720x554/1C1711/C8A84B?text=Interior" alt="Café interior">
+      </div>
+      <div class="gallery-cell fade-up delay-1">
+        <img src="https://placehold.co/360x270/1C1711/C8A84B?text=Coffee+Bar" alt="Coffee bar">
+      </div>
+      <div class="gallery-cell fade-up delay-2">
+        <img src="https://placehold.co/360x270/1C1711/C8A84B?text=Detail" alt="Coffee detail">
+      </div>
+      <div class="gallery-cell fade-up delay-1">
+        <img src="https://placehold.co/360x270/1C1711/C8A84B?text=Latte+Art" alt="Latte art">
+      </div>
+      <div class="gallery-cell fade-up delay-2">
+        <img src="https://placehold.co/360x270/1C1711/C8A84B?text=Kitchen" alt="Kitchen">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════ VISIT ═══════════════════════ -->
+<section id="visit" style="padding:120px 40px;max-width:1240px;margin:0 auto;position:relative;">
+  <div class="circle-deco" style="width:580px;height:580px;top:50%;right:-220px;transform:translateY(-50%);"></div>
+
+  <div class="two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;">
+
+    <!-- Left: Info -->
+    <div>
+      <span class="eyebrow fade-up" style="margin-bottom:20px;">Get in Touch</span>
+      <h2 class="display fade-up delay-1" style="font-size:clamp(2rem, 3.5vw, 3rem);color:#F5EEE0;margin-bottom:44px;">
+        Book Us for <em style="color:#C8A84B;">Your Event</em>
+      </h2>
+
+      <!-- Address -->
+      <div class="fade-up delay-1" style="margin-bottom:44px;">
+        <span class="eyebrow" style="font-size:0.58rem;margin-bottom:12px;">Location</span>
+        <p style="color:#F5EEE0;font-size:1rem;line-height:1.7;">
+          Police Station, Kisaasi, Bahai Road<br>
+          Kampala, Uganda
+        </p>
+      </div>
+
+      <!-- Hours -->
+      <div class="fade-up delay-2" style="margin-bottom:44px;">
+        <span class="eyebrow" style="font-size:0.58rem;margin-bottom:16px;">Opening Hours</span>
+        <div>
+          <div class="hours-row">
+            <span style="color:#BDB09A;font-size:0.92rem;">Monday — Friday</span>
+            <span style="color:#F5EEE0;font-size:0.92rem;font-weight:500;">7:00 AM – 9:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span style="color:#BDB09A;font-size:0.92rem;">Saturday</span>
+            <span style="color:#F5EEE0;font-size:0.92rem;font-weight:500;">8:00 AM – 10:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span style="color:#BDB09A;font-size:0.92rem;">Sunday</span>
+            <span style="color:#F5EEE0;font-size:0.92rem;font-weight:500;">9:00 AM – 7:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="fade-up delay-2" style="margin-bottom:40px;">
+        <span class="eyebrow" style="font-size:0.58rem;margin-bottom:12px;">Contact</span>
+        <p style="color:#BDB09A;font-size:0.92rem;line-height:1.8;">
+          Kampalabrewkitchen@gmail.com<br>
+          +256 764 459870
+        </p>
+      </div>
+
+      <!-- Social -->
+      <div class="fade-up delay-3">
+        <span class="eyebrow" style="font-size:0.58rem;margin-bottom:16px;">Follow Us</span>
+        <div style="display:flex;gap:10px;">
+          <a href="https://www.instagram.com/brew_barista_crew/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+<a href="https://wa.me/256764459870" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Map -->
+    <div class="fade-up delay-1">
+      <div style="background:#1C1711;border:1px solid rgba(200,168,75,0.14);height:400px;position:relative;overflow:hidden;margin-bottom:20px;">
+        <img src="https://placehold.co/620x400/141008/1C1711?text=" alt="Map location" style="width:100%;height:100%;object-fit:cover;display:block;opacity:0.4;">
+        <!-- Overlay pin card -->
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+          <div style="background:rgba(14,11,7,0.9);border:1px solid rgba(200,168,75,0.28);padding:20px 28px;text-align:center;backdrop-filter:blur(12px);">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(200,168,75,0.12);border:1px solid rgba(200,168,75,0.35);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+              <svg width="14" height="18" viewBox="0 0 14 18" fill="none">
+                <path d="M7 0C3.134 0 0 3.134 0 7c0 5.25 7 11 7 11s7-5.75 7-11c0-3.866-3.134-7-7-7zm0 9.5A2.5 2.5 0 014.5 7 2.5 2.5 0 017 4.5 2.5 2.5 0 019.5 7 2.5 2.5 0 017 9.5z" fill="#C8A84B"/>
+              </svg>
+            </div>
+            <span class="eyebrow" style="font-size:0.58rem;display:block;margin-bottom:4px;">Brew Barista Crew</span>
+            <p style="color:#BDB09A;font-size:0.8rem;">Police Station, Kisaasi, Bahai Road</p>
+          </div>
+        </div>
+      </div>
+      <a href="https://maps.app.goo.gl/C4tkoWXWsMBmK6qr9" target="_blank" rel="noopener" class="btn-gold" style="display:block;text-align:center;width:100%;">Get Directions</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer style="background:#080604;border-top:1px solid rgba(200,168,75,0.12);padding:52px 40px 36px;">
+  <div style="max-width:1240px;margin:0 auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;flex-wrap:wrap;gap:24px;">
+      <a href="#" class="nav-logo">
+        <img src="logo.png" alt="Brew Barista Crew" style="height:44px;width:44px;object-fit:contain;">
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:0.92rem;font-weight:700;color:#E8CF7C;letter-spacing:0.06em;">BREW BARISTA CREW</div>
+          <div style="font-size:0.62rem;color:#8A6D20;letter-spacing:0.2em;text-transform:uppercase;margin-top:2px;">Coffee. People. Experience.</div>
+        </div>
+      </a>
+      <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:center;">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#drinks" class="nav-link">Drinks</a>
+        <a href="#visit" class="nav-link">Contact</a>
+      </div>
+    </div>
+    <hr class="gold-rule" style="margin-bottom:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <p style="color:#8A6D20;font-size:0.72rem;">&copy; 2025 Brew Barista Crew. All rights reserved.</p>
+      <p style="color:#8A6D20;font-size:0.72rem;">Kampala, Uganda</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // Fade-up scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Nav background on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(14, 11, 7, 0.97)'
+      : 'rgba(14, 11, 7, 0.88)';
+  }, { passive: true });
+</script>
+
+</body>
+</html>
