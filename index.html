@@ -416,6 +416,19 @@
       opacity: 1;
     }
 
+    /* ── Review stars ── */
+    .star-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .star-btn:hover { transform: scale(1.18); }
+    .star-btn svg { display: block; transition: stroke 0.15s ease, fill 0.15s ease; }
+    .star-btn.active svg { stroke: #C8A84B; fill: #C8A84B; }
+    .star-btn.hover svg { stroke: #E8CF7C; fill: rgba(200,168,75,0.3); }
+
     @media (max-width: 900px) {
       .two-col { grid-template-columns: 1fr !important; }
       .three-col { grid-template-columns: 1fr 1fr !important; }
@@ -444,6 +457,7 @@
       <a href="#services" class="nav-link">Services</a>
       <a href="#drinks" class="nav-link">Drinks</a>
       <a href="#visit" class="nav-link">Contact</a>
+      <a href="#reviews" class="nav-link">Reviews</a>
       <a href="#visit" class="btn-gold" style="margin-left: 8px;">Book Us Today</a>
     </div>
   </div>
@@ -987,6 +1001,76 @@
 </section>
 
 
+<!-- ═══════════════════════ REVIEWS ═══════════════════════ -->
+<section id="reviews" style="background:#0A0806;padding:120px 40px;position:relative;overflow:hidden;">
+  <div class="circle-deco" style="width:600px;height:600px;top:50%;left:-260px;transform:translateY(-50%);"></div>
+  <div style="max-width:760px;margin:0 auto;position:relative;z-index:1;">
+
+    <div style="text-align:center;margin-bottom:60px;">
+      <span class="eyebrow fade-up" style="margin-bottom:16px;">Share Your Experience</span>
+      <h2 class="display fade-up delay-1" style="font-size:clamp(2rem, 3.5vw, 3rem);color:#F5EEE0;margin-bottom:14px;">Leave Us a Review</h2>
+      <p class="fade-up delay-2" style="color:#BDB09A;font-size:0.97rem;max-width:420px;margin:0 auto;line-height:1.75;">Enjoyed our service? We'd love to hear from you. Your review will be posted on Google so others can discover us too.</p>
+    </div>
+
+    <div class="fade-up delay-2" style="background:#1C1711;border:1px solid rgba(200,168,75,0.14);padding:52px 48px;position:relative;">
+      <!-- Corner accents -->
+      <div style="position:absolute;top:-1px;left:-1px;width:44px;height:44px;border-top:2px solid #C8A84B;border-left:2px solid #C8A84B;"></div>
+      <div style="position:absolute;bottom:-1px;right:-1px;width:44px;height:44px;border-bottom:2px solid #C8A84B;border-right:2px solid #C8A84B;"></div>
+
+      <form id="review-form" onsubmit="submitReview(event)" novalidate>
+
+        <!-- Star Rating -->
+        <div style="margin-bottom:36px;">
+          <label class="eyebrow" style="font-size:0.58rem;display:block;margin-bottom:16px;">Your Rating</label>
+          <div id="star-rating" style="display:flex;gap:8px;" role="group" aria-label="Star rating">
+            <button type="button" class="star-btn" data-value="1" aria-label="1 star" onclick="setRating(1)">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8A6D20" stroke-width="1.4"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            </button>
+            <button type="button" class="star-btn" data-value="2" aria-label="2 stars" onclick="setRating(2)">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8A6D20" stroke-width="1.4"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            </button>
+            <button type="button" class="star-btn" data-value="3" aria-label="3 stars" onclick="setRating(3)">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8A6D20" stroke-width="1.4"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            </button>
+            <button type="button" class="star-btn" data-value="4" aria-label="4 stars" onclick="setRating(4)">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8A6D20" stroke-width="1.4"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            </button>
+            <button type="button" class="star-btn" data-value="5" aria-label="5 stars" onclick="setRating(5)">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8A6D20" stroke-width="1.4"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            </button>
+          </div>
+          <p id="star-error" style="color:#C87C4B;font-size:0.78rem;margin-top:8px;display:none;">Please select a star rating.</p>
+        </div>
+
+        <!-- Name -->
+        <div style="margin-bottom:24px;">
+          <label for="review-name" class="eyebrow" style="font-size:0.58rem;display:block;margin-bottom:10px;">Your Name</label>
+          <input type="text" id="review-name" name="name" placeholder="e.g. Sarah K." required
+            style="width:100%;background:#0E0B07;border:1px solid rgba(200,168,75,0.22);color:#F5EEE0;padding:14px 18px;font-family:'DM Sans',sans-serif;font-size:0.92rem;outline:none;transition:border-color 0.2s ease;"
+            onfocus="this.style.borderColor='rgba(200,168,75,0.55)'" onblur="this.style.borderColor='rgba(200,168,75,0.22)'">
+        </div>
+
+        <!-- Review text -->
+        <div style="margin-bottom:36px;">
+          <label for="review-text" class="eyebrow" style="font-size:0.58rem;display:block;margin-bottom:10px;">Your Review</label>
+          <textarea id="review-text" name="review" rows="5" placeholder="Tell us about your experience…" required
+            style="width:100%;background:#0E0B07;border:1px solid rgba(200,168,75,0.22);color:#F5EEE0;padding:14px 18px;font-family:'DM Sans',sans-serif;font-size:0.92rem;resize:vertical;outline:none;transition:border-color 0.2s ease;line-height:1.7;"
+            onfocus="this.style.borderColor='rgba(200,168,75,0.55)'" onblur="this.style.borderColor='rgba(200,168,75,0.22)'"></textarea>
+        </div>
+
+        <!-- Submit -->
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+          <button type="submit" class="btn-gold">Post on Google Reviews</button>
+          <p style="color:#8A6D20;font-size:0.75rem;line-height:1.5;flex:1;min-width:200px;">You'll be taken to Google to sign in and complete your review.</p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+
 <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
 <footer style="background:#080604;border-top:1px solid rgba(200,168,75,0.12);padding:52px 40px 36px;">
   <div style="max-width:1240px;margin:0 auto;">
@@ -1003,6 +1087,7 @@
         <a href="#services" class="nav-link">Services</a>
         <a href="#drinks" class="nav-link">Drinks</a>
         <a href="#visit" class="nav-link">Contact</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
       </div>
     </div>
     <hr class="gold-rule" style="margin-bottom:24px;">
@@ -1026,7 +1111,49 @@
 
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-  // Nav background on scroll
+  // ── Star rating ──
+  let selectedRating = 0;
+  const stars = document.querySelectorAll('.star-btn');
+
+  stars.forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+      const val = +btn.dataset.value;
+      stars.forEach(s => {
+        s.classList.remove('hover', 'active');
+        if (+s.dataset.value <= val) s.classList.add('hover');
+      });
+    });
+    btn.addEventListener('mouseleave', () => {
+      stars.forEach(s => {
+        s.classList.remove('hover');
+        if (+s.dataset.value <= selectedRating) s.classList.add('active');
+      });
+    });
+  });
+
+  function setRating(val) {
+    selectedRating = val;
+    stars.forEach(s => {
+      s.classList.remove('active', 'hover');
+      if (+s.dataset.value <= val) s.classList.add('active');
+    });
+    document.getElementById('star-error').style.display = 'none';
+  }
+
+  function submitReview(e) {
+    e.preventDefault();
+    const name = document.getElementById('review-name').value.trim();
+    const text = document.getElementById('review-text').value.trim();
+    if (!selectedRating) {
+      document.getElementById('star-error').style.display = 'block';
+      return;
+    }
+    if (!name || !text) return;
+    // Open the Google Maps listing so the user can post their review
+    window.open('https://maps.app.goo.gl/C4tkoWXWsMBmK6qr9', '_blank', 'noopener,noreferrer');
+  }
+
+  // ── Nav background on scroll ──
   const nav = document.querySelector('nav');
   window.addEventListener('scroll', () => {
     nav.style.background = window.scrollY > 60
